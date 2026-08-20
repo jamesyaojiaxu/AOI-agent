@@ -16,6 +16,9 @@ from agents.rag_assistant import rag_assistant
 from agents.research_assistant import research_assistant
 from schema import AgentInfo
 
+from agents.inspection_rag_assistant import (
+    inspection_rag_assistant,
+)
 DEFAULT_AGENT = "research-assistant"
 
 # Type alias to handle LangGraph's different agent patterns
@@ -60,6 +63,10 @@ agents: dict[str, Agent] = {
     "github-mcp-agent": Agent(
         description="A GitHub agent with MCP tools for repository management and development workflows.",
         graph_like=github_mcp_agent,
+    ),
+    "inspection-rag-assistant": Agent(
+        description="An SMT/AOI inspection training assistant with RAG retrieval over the inspector training report.",
+        graph_like=inspection_rag_assistant,
     ),
 }
 
